@@ -2,6 +2,24 @@
 import { Picture } from 'astro:assets';
 import portrait from '../assets/eric.png';
 import quiteHandy from '../assets/quitehandy.png';
+import theLastMarble from '../assets/thelastmarble.jpg';
+import supermarkit from '../assets/supermarkit.jpg';
+
+// The two side projects next to each other under the app, same picture ratio
+const sideProjects = [
+  {
+    href: 'https://thelastmarble.app/',
+    image: theLastMarble,
+    alt: 'The Last Marble – marbles flying around the game’s title',
+    text: 'Up to four players flick marbles onto a spinning disc. Fully responsive, most fun on an iPad on a table, but it runs on every device. Own physics engine and bots, rendered with Canvas and WebGL. Online play runs peer to peer over WebRTC with STUN and TURN relays, plus Web Audio, invite links with previews and leaderboards.',
+  },
+  {
+    href: 'https://supermarkit.app/',
+    image: supermarkit,
+    alt: 'Supermarkit – a shopping bag with salad, milk, bread and a tomato',
+    text: 'A shared shopping list: Whoever has the link works in the same list, and changes show up instantly. Preact and Vite, installable as a PWA, running on Cloudflare Workers with a D1 database and one Durable Object per list for real-time sync over WebSockets.',
+  },
+];
 
 const statements = [
   'I’m an experience designer, a digital consultant, a coach, a facilitator, an enabler.',
@@ -45,6 +63,31 @@ const statements = [
           loading="lazy"
         />
       </a>
+      <p class="t-lead reveal about__more">
+        And yes, and I rebuilt my 15-year-old favorite iPad game and my perfect shopping list app.
+        Both are free web apps:
+      </p>
+      <div class="about__products">
+        {
+          sideProjects.map((project) => (
+            <div class="about__project reveal">
+            <a class="about__product" href={project.href}>
+              <Picture
+                class="about__product-img"
+                src={project.image}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[600, 1200]}
+                sizes="(min-width: 1280px) 524px, (min-width: 768px) calc(50vw - 48px), calc(100vw - 64px)"
+                alt={project.alt}
+                loading="lazy"
+              />
+            </a>
+            <p class="about__project-text">{project.text}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -71,6 +114,36 @@ const statements = [
     gap: var(--stack-s);
   }
 
+
+  /* the second lead sits a bit further away from the Quite Handy card */
+  .about__more {
+    margin-top: var(--stack-m);
+  }
+
+  .about__products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--stack-s);
+  }
+
+  .about__project {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* small print under the two app pictures */
+  .about__project-text {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.5;
+  }
+
+  @media (max-width: 767px) {
+    .about__products {
+      grid-template-columns: 1fr;
+      gap: var(--stack-s);
+    }
+  }
 
   .about :global(.about__product-img) {
     display: block;
