@@ -135,7 +135,13 @@ const reasons = ['to connect', 'to meet', 'to help'];
     bottom: 81px;
     font-size: 0.75rem; /* 12px */
     line-height: 1.5;
+    text-decoration-color: transparent;
     text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .footer__legal:hover {
+    text-decoration-color: currentColor;
   }
 
   /* footer links are underlined on hover only (the product link: its name, not the chip) */
