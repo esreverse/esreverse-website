@@ -21,6 +21,10 @@ const sideProjects = [
   },
 ];
 
+// Under the Quite Handy card, as wide as one of the two side projects
+const quiteHandyText =
+  'For everyone who explains things on a screen: The pointer becomes a hand on a stick, from knitted wool to chrome, or one you make yourself. Draw anywhere, stamp numbers and emojis, dim everything but the spot that matters, zoom in or pull a whiteboard out of the corner. Scrolling screenshots, screencasts with webcam and keystrokes, text recognition and a color picker with WCAG contrast check are built in, so one app does the job of several. Native Swift with AppKit, SwiftUI and ScreenCaptureKit. macOS 13 or later, no login, free.';
+
 const statements = [
   'I’m an experience designer, a digital consultant, a coach, a facilitator, an enabler.',
   'I design engaging interactive experiences, digital and physical, human to human and human to machine.',
@@ -51,7 +55,8 @@ const statements = [
     <!-- My app, across the content width under the text and the portrait -->
     <div class="about__app">
       <p class="t-lead reveal">Ah, yes, and I built a free macOS app:</p>
-      <a class="about__product reveal" href="https://quitehandy.app/">
+      <div class="about__project reveal">
+      <a class="about__product" href="https://quitehandy.app/">
         <Picture
           class="about__product-img"
           src={quiteHandy}
@@ -63,6 +68,8 @@ const statements = [
           loading="lazy"
         />
       </a>
+      <p class="about__project-text about__project-text--half">{quiteHandyText}</p>
+      </div>
       <p class="t-lead reveal about__more">
         And yes, and I rebuilt my 15-year-old favorite iPad game and my perfect shopping list app.
         Both are free web apps:
@@ -132,16 +139,26 @@ const statements = [
     gap: 16px;
   }
 
-  /* small print under the two app pictures */
+  /* small print under the app pictures */
   .about__project-text {
     font-size: 0.75rem; /* 12px */
     line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  /* under the wide card: one column of the two below */
+  .about__project-text--half {
+    max-width: calc((100% - var(--stack-s)) / 2);
   }
 
   @media (max-width: 767px) {
     .about__products {
       grid-template-columns: 1fr;
       gap: var(--stack-s);
+    }
+
+    .about__project-text--half {
+      max-width: none;
     }
   }
 

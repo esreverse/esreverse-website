@@ -39,6 +39,7 @@
   --surface-control: var(--color-black);
 
   --text-primary: var(--color-black);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 60%, transparent);
   --text-on-active: var(--color-white);
   --text-on-control: var(--color-white);
   --text-on-accent: var(--color-black);
