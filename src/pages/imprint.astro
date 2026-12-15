@@ -26,7 +26,7 @@ import Base from '../layouts/Base.astro';
     <h2>Your Rights</h2>
     <p>You can ask me which data I hold about you and have it corrected, deleted, restricted or handed over. You can object to any processing that is based on legitimate interest. An email is enough.</p>
     <p>You can also complain to a data protection authority. The one responsible for me is the Bavarian State Office for Data Protection Supervision (BayLDA): <a href="https://www.lda.bayern.de">lda.bayern.de</a></p>
-    <p>Last updated: December 2026</p>
+    <p class="legal__updated">Last updated: December 2026</p>
   </main>
 </Base>
 
@@ -63,6 +63,12 @@ import Base from '../layouts/Base.astro';
 
   .legal ul {
     padding-left: 20px;
+  }
+
+  .legal .legal__updated {
+    margin-top: 64px;
+    color: var(--text-secondary);
+    font-size: 0.75rem; /* 12px */
   }
 
   .legal a {
