@@ -2,6 +2,7 @@
 import UnicornScene from './UnicornScene.astro';
 import XdLogo from './XdLogo.astro';
 import { socialLinks } from '../data/site';
+import { url } from '../lib/url';
 
 const reasons = ['to connect', 'to meet', 'to help'];
 ---
@@ -42,6 +43,8 @@ const reasons = ['to connect', 'to meet', 'to help'];
 
     </ul>
   </nav>
+
+  <a class="footer__legal" href={url('/imprint/')}>Imprint &amp; Privacy</a>
 </footer>
 
 <style>
@@ -125,6 +128,16 @@ const reasons = ['to connect', 'to meet', 'to help'];
     gap: 24px;
   }
 
+  /* small print at the bottom right, as small as the texts under the app pictures */
+  .footer__legal {
+    position: absolute;
+    right: var(--inset-x);
+    bottom: 81px;
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.5;
+    text-underline-offset: 0.18em;
+  }
+
   /* footer links are underlined on hover only (the product link: its name, not the chip) */
   .footer__links .link {
     text-decoration-color: transparent;
@@ -180,7 +193,8 @@ const reasons = ['to connect', 'to meet', 'to help'];
       width: 51px;
     }
 
-    .footer__links {
+    .footer__links,
+    .footer__legal {
       bottom: 48px;
     }
 
